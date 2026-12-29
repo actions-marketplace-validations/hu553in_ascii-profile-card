@@ -4,12 +4,10 @@ output:
 
 commit-msg:
   commands:
-    commitlint:
-      run: >-
-        bunx --silent --package @commitlint/cli@latest commitlint --default-config --strict --edit
-        {1}
+    cocogitto:
+      run: cog verify --ignore-merge-commits --ignore-fixup-commits --file '{1}'
 
 pre-commit:
   jobs:
-    - run: bun check:fix
+    - run: bun check:static:fix
       stage_fixed: true

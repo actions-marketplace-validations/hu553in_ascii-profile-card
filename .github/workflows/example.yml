@@ -9,25 +9,27 @@ on:
     - cron: '0 4 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   example:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
-      - id: example
+      - name: Load example config
+        id: example
         run: |
           {
             echo 'config<<CONFIG_EOF'
             cat example-config.yml
             echo 'CONFIG_EOF'
           } >> "$GITHUB_OUTPUT"
-
       - uses: ./
         with:
           config: ${{ steps.example.outputs.config }}

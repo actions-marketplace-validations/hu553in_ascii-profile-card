@@ -2,13 +2,12 @@
 Thumbs.db
 node_modules/
 out/
-coverage/
 .vscode/
 .idea/
 *.iml
 *.pem
 *.log
+*.tsbuildinfo
 .env*
 !.env.example
 !.env.example.*
-*.tsbuildinfo
